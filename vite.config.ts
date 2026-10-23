@@ -27,12 +27,9 @@ const CSP = [
   "connect-src 'none'",
   "form-action 'none'",
   "base-uri 'none'",
-  // NOTE: frame-ancestors is specified to be IGNORED when a policy arrives via
-  // <meta http-equiv> — it only takes effect as a real HTTP response header,
-  // which GitHub Pages does not let us set. It is kept here so the policy is
-  // correct if these bytes are ever served with headers, but it provides NO
-  // protection as shipped. The actual clickjacking guard is in src/main.ts.
-  "frame-ancestors 'none'",
+  // Deliberately no frame-ancestors: browsers ignore it in a <meta> policy
+  // (and log a console error saying so), and GitHub Pages cannot send it as a
+  // real header. Clickjacking protection is the guard in src/main.ts.
 ].join('; ');
 
 // Additional privacy/security meta tags injected alongside the CSP. Only tags

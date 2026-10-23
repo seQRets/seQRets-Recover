@@ -22,9 +22,9 @@ import { Buffer } from 'buffer';
 
 // ── Clickjacking guard ────────────────────────────────────────────────
 //
-// The CSP declares `frame-ancestors 'none'`, but that directive is ignored
-// when the policy arrives via <meta http-equiv> (see vite.config.ts), and
-// GitHub Pages cannot set real headers — so this check is the actual
+// The usual defence, CSP `frame-ancestors 'none'`, only works as a real
+// HTTP header: browsers ignore it in a <meta> policy, and GitHub Pages cannot
+// set headers. So the CSP omits it (see vite.config.ts) and this check is the
 // protection.
 //
 // If we are framed, refuse to run: blank the UI so no share or password can
